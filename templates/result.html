@@ -10,12 +10,12 @@
 </head>
 <body>
     <div class="container mt-5">
-        <h1 class="mb-4">Hasil Prediksi Pola Asuh</h1>
+        <h1 class="mb-4 "><strong>Hasil</strong></h1>
         <div class="alert alert-info">
-            <p><strong>Prediksi:</strong> {{ prediksi }}</p>
-            <p><strong>Kepercayaan:</strong> {{ kepercayaan }}%</p>
+            <p><strong>Pola Asuh :</strong> {{ prediksi }}</p>
+            <p><strong>Kepercayaan :</strong> <span id="confidence">{{ kepercayaan|safe }}</span></p>
         </div>
-        <h3 class="mb-3">Probabilitas untuk setiap kelas:</h3>
+        <!-- <h3 class="mb-3">Probabilitas untuk setiap kelas:</h3>
         <ul class="list-group">
             {% for kelas, probabilitas in probabilitas.items() %}
                 <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -23,10 +23,10 @@
                     <span class="badge badge-primary badge-pill">{{ probabilitas }}%</span>
                 </li>
             {% endfor %}
-        </ul>
+        </ul> -->
         {% if output_info %}
         <div class="mt-4">
-            <h3>Informasi tambahan untuk kelas dengan probabilitas tertinggi ({{ output_info.output_tmo }}):</h3>
+            <h3>{{ output_info.output_tmo }}:</h3>
             <p><strong>Keterangan:</strong> {{ output_info.keterangan_tmo }}</p>
         </div>
         {% endif %}
@@ -37,5 +37,12 @@
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.6.0/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var kepercayaan = parseFloat(document.getElementById('confidence').textContent);
+            var formattedKepercayaan = kepercayaan.toFixed(2);
+            document.getElementById('confidence').textContent = formattedKepercayaan + "%";
+        });
+    </script>
 </body>
 </html>

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.h5
+*.joblib
+*.pkl
+model/
+uploads/

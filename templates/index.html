@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,19 +9,25 @@
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
     <div class="container mt-5">
-        <h1 class="mb-4">Penilaian Pola Asuh</h1>
-        <form action="/result" method="post">
-            {% for variabel in variabels %}
-                <div class="form-group">
-                    <label for="{{ variabel['variabel_tmv'] }}">{{ variabel['pertanyaan_tmv'] }} (1-6):</label>
-                    <input type="number" class="form-control" id="{{ variabel['variabel_tmv'] }}" name="{{ variabel['variabel_tmv'] }}" min="1" max="6" required>
+        <h1 class="text-center  mb-4"><strong>Pola Asuh</strong> </h1>
+        <hr>
+        <form action="/result" method="post" >
+            <div class="row">
+                {% for variabel in variabels %}
+                <div class="col-md-6 mb-3">
+                    <label for="{{ variabel['variabel_tmv'] }}"><b>{{ variabel['variabel_tmv'] }} : </b>{{
+                        variabel['pertanyaan_tmv'] }} (1-6):</label>
+                    <input type="number" class="form-control" id="{{ variabel['variabel_tmv'] }}"
+                        name="{{ variabel['variabel_tmv'] }}" min="1" max="6" required>
                 </div>
-            {% endfor %}
+                {% endfor %}
+            </div>
             <button type="submit" class="btn btn-primary">Submit</button>
         </form>
-        <a href="/pindah_login" class="btn btn-link mt-3">Login utuk ADMIN</a>
+        <a href="/pindah_login" class="btn btn-link mt-3">Admin</a>
     </div>
 
     <!-- Link ke Bootstrap JS dan Popper.js -->
@@ -28,4 +35,5 @@
     <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.6.0/dist/umd/popper.min.js"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
 </body>
+
 </html>
